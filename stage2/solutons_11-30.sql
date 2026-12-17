@@ -14,3 +14,11 @@ WHERE is_active=1
 AND price BETWEEN 500 AND 1500 
 AND stock_quantity > 0 
 ORDER BY price desc, product_id asc;
+
+
+-- question no: 13
+
+SELECT * FROM orders 
+WHERE status IN ('placed', 'shipped')
+AND shipping_fee > 0.00 
+ORDER BY order_id asc, customer_id;
