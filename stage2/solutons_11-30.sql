@@ -22,3 +22,32 @@ SELECT * FROM orders
 WHERE status IN ('placed', 'shipped')
 AND shipping_fee > 0.00 
 ORDER BY order_id asc, customer_id;
+
+-- question no: 14
+
+SELECT * FROM products
+WHERE product_name LIKE "%Book";
+
+SELECT * FROM customers
+WHERE full_name LIKE "a%";
+
+-- question no: 15
+
+SELECT * FROM customers
+WHERE phone is NULL and referred_by is NULL;
+
+-- question no: 16
+
+SELECT DISTINCT city 
+FROM customers
+ORDER BY city ASC;
+
+SELECT COUNT(DISTINCT city) FROM customers;
+
+-- question no: 17
+
+SELECT * FROM products
+WHERE is_active =1 
+ORDER BY price DESC, product_id ASC
+LIMIT 5 OFFSET 5;
+
