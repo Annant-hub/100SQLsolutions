@@ -47,7 +47,12 @@ SELECT COUNT(DISTINCT city) FROM customers;
 -- question no: 17
 
 SELECT * FROM products
-WHERE is_active =1 
+WHERE is_active =1
 ORDER BY price DESC, product_id ASC
 LIMIT 5 OFFSET 5;
 
+-- question no: 18
+
+SELECT * FROM orders 
+WHERE ordered_at>='2025-01-01 00:00:00' 
+AND ordered_at <'2025-02-01 00:00:00';
