@@ -102,3 +102,11 @@ SELECT
 	CHAR_LENGTH(full_name) as full_name_length
 FROM customers;
 
+-- question no: 23
+SELECT 
+	order_id,
+	customer_id, 
+	status, 
+	datediff(delivered_at, ordered_at) AS date_diff
+	FROM orders 
+	WHERE datediff(delivered_at, ordered_at) >5 AND status='delivered';
