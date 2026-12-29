@@ -56,3 +56,49 @@ LIMIT 5 OFFSET 5;
 SELECT * FROM orders 
 WHERE ordered_at>='2025-01-01 00:00:00' 
 AND ordered_at <'2025-02-01 00:00:00';
+
+-- question no: 19
+
+SELECT
+    *,
+    quantity * unit_price AS subtotal_before_discount,
+    (quantity * unit_price) - discount_amount AS line_sales_after_discount
+FROM order_items
+WHERE order_id = 4
+ORDER BY order_item_id;
+
+-- question no: 20 
+
+SELECT
+	product_id,
+	category_id,
+	product_name,
+	price, 
+	stock_quantity,
+	CASE
+		WHEN stock_quantity =0 THEN 'out_of_stock'
+		WHEN stock_quantity >0 AND stock_quantity <= 20 THEN 'low_stock'
+		ELSE 'in_stock'
+	END AS stock
+FROM products;
+
+-- question no: 21
+
+SELECT 
+	customer_id, 
+	full_name,
+	phone,
+	CASE
+		WHEN phone IS NULL or phone='' then 'not provided'
+		ELSE phone
+	END AS phone
+FROM customers;
+
+-- question no: 22
+
+SELECT 
+	customer_id,
+	LOWER(substring_index(email,"@",-1)) as domain,
+	CHAR_LENGTH(full_name) as full_name_length
+FROM customers;
+
