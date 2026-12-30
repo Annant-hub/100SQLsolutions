@@ -174,5 +174,3 @@ SELECT
 	phone 
 FROM customers 
 WHERE city <> 'Delhi' AND phone IS NULL;
-
-	
