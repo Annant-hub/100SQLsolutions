@@ -110,3 +110,69 @@ SELECT
 	datediff(delivered_at, ordered_at) AS date_diff
 	FROM orders 
 	WHERE datediff(delivered_at, ordered_at) >5 AND status='delivered';
+
+-- question no: 24
+
+SELECT 
+	product_id, 
+	category_id, 
+	product_name, 
+	price
+	FROM products
+	WHERE is_active=1 AND (price<500 OR stock_quantity=0);
+
+-- question no: 25
+
+SELECT product_id, product_name
+FROM products
+WHERE is_active = 1
+  AND product_name NOT LIKE '%book%'
+ORDER BY product_id ASC;
+
+-- question no: 26
+
+SELECT
+	product_id, 
+	product_name,
+	category_id, 
+	price, 
+	is_active 
+	FROM products WHERE (category_id NOT IN (1,2) AND is_active = 1) 
+	ORDER BY product_id ASC;
+
+-- question no: 27
+
+SELECT 
+	product_id, 
+	category_id, 
+	product_name, 
+	stock_quantity 
+FROM products 
+WHERE 
+	stock_quantity not between 10 and 50;
+
+-- question no: 28
+SELECT customer_id, full_name 
+FROM customers 
+WHERE full_name LIKE '_a%';
+
+-- question no: 29
+
+SELECT
+	order_id, 
+	ordered_at, 
+	shipped_at 
+FROM orders 
+WHERE status='shipped' AND employee_id IS NOT NULL;
+
+-- question no: 30
+
+SELECT
+	customer_id, 
+	full_name, 
+	city, 
+	phone 
+FROM customers 
+WHERE city <> 'Delhi' AND phone IS NULL;
+
+	
